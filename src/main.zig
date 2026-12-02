@@ -40,18 +40,35 @@ pub fn main(init: std.process.Init) !void {
 
     switch (day) {
         1 => {
-            var day1 = aoc2026.Day1{ .input = @embedFile("data/1.test.txt") };
+            var d = aoc2026.Day1{ .input = @embedFile("data/1.test.txt") };
             if (!istest) {
-                day1 = aoc2026.Day1{ .input = @embedFile("data/1.txt") };
+                d = aoc2026.Day1{ .input = @embedFile("data/1.txt") };
             }
             switch (problem) {
                 1 => {
-                    const res = try day1.problem1();
+                    const res = try d.problem1();
                     std.debug.print("Day1: Problem1: {d}\n", .{res});
                 },
                 2 => {
-                    const res = try day1.problem2();
+                    const res = try d.problem2();
                     std.debug.print("Day1: Problem2: {d}\n", .{res});
+                },
+                else => std.debug.panic("There are only 2 problems in a day", .{}),
+            }
+        },
+        2 => {
+            var d = aoc2026.Day2{ .input = @embedFile("data/2.test.txt") };
+            if (!istest) {
+                d = aoc2026.Day2{ .input = @embedFile("data/2.txt") };
+            }
+            switch (problem) {
+                1 => {
+                    const res = try d.problem1();
+                    std.debug.print("Day2: Problem1: {d}\n", .{res});
+                },
+                2 => {
+                    const res = try d.problem2();
+                    std.debug.print("Day2: Problem2: {d}\n", .{res});
                 },
                 else => std.debug.panic("There are only 2 problems in a day", .{}),
             }
