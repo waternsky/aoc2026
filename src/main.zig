@@ -73,6 +73,23 @@ pub fn main(init: std.process.Init) !void {
                 else => std.debug.panic("There are only 2 problems in a day", .{}),
             }
         },
+        3 => {
+            var d = aoc2026.Day3{ .input = @embedFile("data/3.test.txt") };
+            if (!istest) {
+                d = aoc2026.Day3{ .input = @embedFile("data/3.txt") };
+            }
+            switch (problem) {
+                1 => {
+                    const res = try d.problem1();
+                    std.debug.print("Day3: Problem1: {d}\n", .{res});
+                },
+                2 => {
+                    const res = try d.problem2();
+                    std.debug.print("Day3: Problem2: {d}\n", .{res});
+                },
+                else => std.debug.panic("There are only 2 problems in a day", .{}),
+            }
+        },
         else => std.debug.panic("Day not arrived yet ...", .{}),
     }
 }
