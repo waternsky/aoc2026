@@ -19,7 +19,6 @@ fn get_idx(w: u8) usize {
 }
 
 pub fn problem1(d: *const Day2) !usize {
-    std.debug.print("{s}", .{d.input});
     var current: u8 = 'r';
     var distance: usize = 0;
 
